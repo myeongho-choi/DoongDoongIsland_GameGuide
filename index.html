@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOST ARK GUIDE</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Pretendard', sans-serif;
+    }
+
+    body{
+        background:#0d1117;
+        color:white;
+        overflow-x:hidden;
+    }
+
+    a{
+        text-decoration:none;
+        color:inherit;
+    }
+
+    ul{
+        list-style:none;
+    }
+
+    /* HEADER */
+
+    .header{
+        width:100%;
+        height:70px;
+        background:#161b22;
+        border-bottom:1px solid rgba(255,255,255,0.08);
+
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+
+        padding:0 40px;
+
+        position:sticky;
+        top:0;
+        z-index:100;
+    }
+
+    .logo{
+        font-size:24px;
+        font-weight:700;
+        letter-spacing:2px;
+    }
+
+    .search-box{
+        width:300px;
+        position:relative;
+    }
+
+    .search-box input{
+        width:100%;
+        height:42px;
+
+        border:none;
+        outline:none;
+
+        border-radius:10px;
+        background:#21262d;
+        color:white;
+
+        padding:0 15px;
+    }
+
+    /* BANNER */
+
+    .banner{
+        width:100%;
+        height:320px;
+
+        background:
+        linear-gradient(to right,
+        rgba(0,0,0,0.8),
+        rgba(0,0,0,0.3)),
+        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop');
+
+        background-size:cover;
+        background-position:center;
+
+        display:flex;
+        align-items:center;
+
+        padding:0 80px;
+    }
+
+    .banner-content h1{
+        font-size:56px;
+        margin-bottom:15px;
+    }
+
+    .banner-content p{
+        font-size:18px;
+        color:#d0d0d0;
+        line-height:1.5;
+    }
+
+    /* LAYOUT */
+
+    .container{
+        display:flex;
+        min-height:100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+        width:300px;
+        background:#11161d;
+        border-right:1px solid rgba(255,255,255,0.05);
+
+        padding:30px 20px;
+    }
+
+    .menu-title{
+        font-size:14px;
+        color:#8b949e;
+        margin-bottom:15px;
+    }
+
+    .menu{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .menu-item{
+        background:#161b22;
+        border-radius:12px;
+        overflow:hidden;
+    }
+
+    .menu-header{
+        padding:16px;
+        cursor:pointer;
+
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+
+        transition:0.3s;
+    }
+
+    .menu-header:hover{
+        background:#1f2630;
+    }
+
+    .submenu{
+        max-height:0;
+        overflow:hidden;
+        transition:0.35s ease;
+        background:#0f141b;
+    }
+
+    .submenu a{
+        display:block;
+        padding:14px 20px;
+        font-size:14px;
+        color:#c9d1d9;
+        border-top:1px solid rgba(255,255,255,0.03);
+    }
+
+    .submenu a:hover{
+        background:#1a222d;
+    }
+
+    /* CONTENT */
+
+    .content{
+        flex:1;
+        padding:40px;
+    }
+
+    .section{
+        margin-bottom:40px;
+    }
+
+    .section-title{
+        font-size:32px;
+        margin-bottom:25px;
+    }
+
+    .guide-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+        gap:25px;
+    }
+
+    .guide-card{
+        background:#161b22;
+        border-radius:18px;
+        overflow:hidden;
+
+        transition:0.3s;
+        cursor:pointer;
+        border:1px solid transparent;
+    }
+
+    .guide-card:hover{
+        transform:translateY(-6px);
+        border:1px solid #3b82f6;
+    }
+
+    .guide-image{
+        height:180px;
+        background-size:cover;
+        background-position:center;
+    }
+
+    .guide-info{
+        padding:20px;
+    }
+
+    .guide-info h3{
+        margin-bottom:10px;
+        font-size:20px;
+    }
+
+    .guide-info p{
+        color:#9ca3af;
+        line-height:1.5;
+        font-size:14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:960px){
+
+        .container{
+            flex-direction:column;
+        }
+
+        .sidebar{
+            width:100%;
+            border-right:none;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .banner{
+            height:240px;
+            padding:0 30px;
+        }
+
+        .banner-content h1{
+            font-size:38px;
+        }
+
+        .header{
+            padding:0 20px;
+        }
+
+        .search-box{
+            width:180px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="logo">LOST ARK GUIDE</div>
+
+        <div class="search-box">
+            <input type="text" placeholder="가이드 검색..." />
+        </div>
+    </header>
+
+    <!-- BANNER -->
+
+    <section class="banner">
+        <div class="banner-content">
+            <h1>모험을 위한 완벽 가이드</h1>
+            <p>
+                클래스, 레이드, 성장 시스템, 생활 콘텐츠까지<br>
+                로스트아크의 모든 정보를 확인해보세요.
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="menu-title">GAME GUIDE</div>
+
+            <div class="menu">
+
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <span>게임 시작</span>
+                        <span>+</span>
+                    </div>
+
+                    <div class="submenu">
+                        <a href="#">초보자 가이드</a>
+                        <a href="#">캐릭터 생성</a>
+                        <a href="#">기본 UI 설명</a>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <span>전투 시스템</span>
+                        <span>+</span>
+                    </div>
+
+                    <div class="submenu">
+                        <a href="#">스킬 시스템</a>
+                        <a href="#">트라이포드</a>
+                        <a href="#">카운터 & 기믹</a>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <span>레이드</span>
+                        <span>+</span>
+                    </div>
+
+                    <div class="submenu">
+                        <a href="#">군단장 레이드</a>
+                        <a href="#">카제로스 레이드</a>
+                        <a href="#">어비스 던전</a>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <span>성장 콘텐츠</span>
+                        <span>+</span>
+                    </div>
+
+                    <div class="submenu">
+                        <a href="#">장비 강화</a>
+                        <a href="#">보석 시스템</a>
+                        <a href="#">각인 시스템</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENT -->
+
+        <main class="content">
+
+            <section class="section">
+
+                <h2 class="section-title">추천 가이드</h2>
+
+                <div class="guide-grid">
+
+                    <div class="guide-card">
+
+                        <div class="guide-image"
+                        style="background-image:url('https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=2070&auto=format&fit=crop')">
+                        </div>
+
+                        <div class="guide-info">
+                            <h3>군단장 레이드 입문</h3>
+                            <p>
+                                군단장 레이드의 기본 구조와 패턴 대응 방법을 알아보세요.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-image"
+                        style="background-image:url('https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=2070&auto=format&fit=crop')">
+                        </div>
+
+                        <div class="guide-info">
+                            <h3>성장 가이드</h3>
+                            <p>
+                                효율적인 아이템 레벨 성장 루트와 재화 사용법 정리.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="guide-card">
+
+                        <div class="guide-image"
+                        style="background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=2069&auto=format&fit=crop')">
+                        </div>
+
+                        <div class="guide-info">
+                            <h3>생활 콘텐츠</h3>
+                            <p>
+                                채집, 낚시, 고고학 등 생활 시스템 활용 방법 안내.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+
+    const menuHeaders = document.querySelectorAll('.menu-header');
+
+    menuHeaders.forEach(header => {
+
+        header.addEventListener('click', () => {
+
+            const submenu = header.nextElementSibling;
+
+            if(submenu.style.maxHeight){
+                submenu.style.maxHeight = null;
+                header.querySelector('span:last-child').innerText = '+';
+            }
+            else{
+                submenu.style.maxHeight = submenu.scrollHeight + "px";
+                header.querySelector('span:last-child').innerText = '-';
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
