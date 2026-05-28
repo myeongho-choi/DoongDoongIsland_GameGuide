@@ -3,445 +3,600 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LOST ARK GUIDE</title>
+
+<title>Healing Game Guide</title>
 
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:'Pretendard', sans-serif;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Pretendard', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f9f2;
+    color:#4d5b4c;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+.header{
+    width:100%;
+    height:80px;
+
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 40px;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#6d8b6a;
+}
+
+/* SEARCH */
+
+.search-box{
+    position:relative;
+    width:320px;
+}
+
+.search-box input{
+    width:100%;
+    height:48px;
+
+    border:none;
+    outline:none;
+
+    background:white;
+    border-radius:999px;
+
+    padding:0 20px;
+
+    font-size:15px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.search-result{
+    position:absolute;
+    top:58px;
+    left:0;
+
+    width:100%;
+
+    background:white;
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    display:none;
+}
+
+.search-result div{
+    padding:14px 18px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.search-result div:hover{
+    background:#edf5e7;
+}
+
+/* BANNER */
+
+.banner{
+    width:100%;
+    height:360px;
+
+    background:
+    linear-gradient(
+    rgba(255,255,255,0.2),
+    rgba(255,255,255,0.3)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 80px;
+}
+
+.banner-content{
+    background:rgba(255,255,255,0.5);
+    backdrop-filter:blur(8px);
+
+    padding:40px;
+    border-radius:30px;
+}
+
+.banner-content h1{
+    font-size:52px;
+    margin-bottom:15px;
+    color:#5f7d5d;
+}
+
+.banner-content p{
+    font-size:18px;
+    line-height:1.7;
+    color:#556854;
+}
+
+/* MAIN LAYOUT */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:280px;
+    padding:30px 20px;
+
+    background:#eef5e8;
+
+    border-right:1px solid rgba(0,0,0,0.05);
+
+    position:sticky;
+    top:80px;
+    height:calc(100vh - 80px);
+}
+
+.menu-title{
+    font-size:14px;
+    color:#7c9178;
+    margin-bottom:20px;
+    letter-spacing:1px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.menu a{
+    display:block;
+
+    padding:16px 20px;
+
+    border-radius:18px;
+
+    background:white;
+
+    transition:0.25s;
+
+    font-weight:600;
+
+    color:#61735f;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.03);
+}
+
+.menu a:hover{
+    transform:translateY(-2px);
+    background:#dff0d8;
+}
+
+/* CONTENT */
+
+.content{
+    flex:1;
+    padding:50px;
+}
+
+.guide-section{
+    margin-bottom:80px;
+}
+
+.section-title{
+    font-size:36px;
+    margin-bottom:30px;
+    color:#698267;
+}
+
+/* CARD */
+
+.guide-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:25px;
+}
+
+.guide-card{
+    background:white;
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    transition:0.3s;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+.guide-card:hover{
+    transform:translateY(-8px);
+}
+
+.guide-image{
+    height:190px;
+    background-size:cover;
+    background-position:center;
+}
+
+.guide-info{
+    padding:25px;
+}
+
+.guide-info h3{
+    margin-bottom:10px;
+    font-size:22px;
+    color:#5f7d5d;
+}
+
+.guide-info p{
+    line-height:1.6;
+    color:#7b8f79;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .container{
+        flex-direction:column;
     }
 
-    body{
-        background:#0d1117;
-        color:white;
-        overflow-x:hidden;
-    }
-
-    a{
-        text-decoration:none;
-        color:inherit;
-    }
-
-    ul{
-        list-style:none;
-    }
-
-    /* HEADER */
-
-    .header{
+    .sidebar{
         width:100%;
-        height:70px;
-        background:#161b22;
-        border-bottom:1px solid rgba(255,255,255,0.08);
-
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-
-        padding:0 40px;
-
-        position:sticky;
-        top:0;
-        z-index:100;
-    }
-
-    .logo{
-        font-size:24px;
-        font-weight:700;
-        letter-spacing:2px;
-    }
-
-    .search-box{
-        width:300px;
         position:relative;
+        height:auto;
+        top:0;
     }
-
-    .search-box input{
-        width:100%;
-        height:42px;
-
-        border:none;
-        outline:none;
-
-        border-radius:10px;
-        background:#21262d;
-        color:white;
-
-        padding:0 15px;
-    }
-
-    /* BANNER */
 
     .banner{
-        width:100%;
-        height:320px;
-
-        background:
-        linear-gradient(to right,
-        rgba(0,0,0,0.8),
-        rgba(0,0,0,0.3)),
-        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop');
-
-        background-size:cover;
-        background-position:center;
-
-        display:flex;
-        align-items:center;
-
-        padding:0 80px;
+        padding:20px;
+        height:300px;
     }
 
     .banner-content h1{
-        font-size:56px;
-        margin-bottom:15px;
+        font-size:36px;
     }
 
-    .banner-content p{
-        font-size:18px;
-        color:#d0d0d0;
-        line-height:1.5;
-    }
-
-    /* LAYOUT */
-
-    .container{
-        display:flex;
-        min-height:100vh;
-    }
-
-    /* SIDEBAR */
-
-    .sidebar{
-        width:300px;
-        background:#11161d;
-        border-right:1px solid rgba(255,255,255,0.05);
-
+    .content{
         padding:30px 20px;
     }
 
-    .menu-title{
-        font-size:14px;
-        color:#8b949e;
-        margin-bottom:15px;
+    .header{
+        padding:0 20px;
     }
 
-    .menu{
-        display:flex;
-        flex-direction:column;
-        gap:10px;
+    .search-box{
+        width:180px;
     }
+}
 
-    .menu-item{
-        background:#161b22;
-        border-radius:12px;
-        overflow:hidden;
-    }
-
-    .menu-header{
-        padding:16px;
-        cursor:pointer;
-
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-
-        transition:0.3s;
-    }
-
-    .menu-header:hover{
-        background:#1f2630;
-    }
-
-    .submenu{
-        max-height:0;
-        overflow:hidden;
-        transition:0.35s ease;
-        background:#0f141b;
-    }
-
-    .submenu a{
-        display:block;
-        padding:14px 20px;
-        font-size:14px;
-        color:#c9d1d9;
-        border-top:1px solid rgba(255,255,255,0.03);
-    }
-
-    .submenu a:hover{
-        background:#1a222d;
-    }
-
-    /* CONTENT */
-
-    .content{
-        flex:1;
-        padding:40px;
-    }
-
-    .section{
-        margin-bottom:40px;
-    }
-
-    .section-title{
-        font-size:32px;
-        margin-bottom:25px;
-    }
-
-    .guide-grid{
-        display:grid;
-        grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-        gap:25px;
-    }
-
-    .guide-card{
-        background:#161b22;
-        border-radius:18px;
-        overflow:hidden;
-
-        transition:0.3s;
-        cursor:pointer;
-        border:1px solid transparent;
-    }
-
-    .guide-card:hover{
-        transform:translateY(-6px);
-        border:1px solid #3b82f6;
-    }
-
-    .guide-image{
-        height:180px;
-        background-size:cover;
-        background-position:center;
-    }
-
-    .guide-info{
-        padding:20px;
-    }
-
-    .guide-info h3{
-        margin-bottom:10px;
-        font-size:20px;
-    }
-
-    .guide-info p{
-        color:#9ca3af;
-        line-height:1.5;
-        font-size:14px;
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:960px){
-
-        .container{
-            flex-direction:column;
-        }
-
-        .sidebar{
-            width:100%;
-            border-right:none;
-            border-bottom:1px solid rgba(255,255,255,0.05);
-        }
-
-        .banner{
-            height:240px;
-            padding:0 30px;
-        }
-
-        .banner-content h1{
-            font-size:38px;
-        }
-
-        .header{
-            padding:0 20px;
-        }
-
-        .search-box{
-            width:180px;
-        }
-    }
 </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<header class="header">
 
-    <header class="header">
-        <div class="logo">LOST ARK GUIDE</div>
+    <div class="logo">Healing Guide</div>
 
-        <div class="search-box">
-            <input type="text" placeholder="가이드 검색..." />
+    <div class="search-box">
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="카테고리 검색..." />
+
+        <div class="search-result" id="searchResult"></div>
+
+    </div>
+
+</header>
+
+<!-- BANNER -->
+
+<section class="banner">
+
+    <div class="banner-content">
+
+        <h1>따뜻한 모험의 시작</h1>
+
+        <p>
+            자연 속에서 천천히 성장하고,<br>
+            나만의 힐링 플레이를 즐겨보세요.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="menu-title">GAME GUIDE</div>
+
+        <div class="menu">
+
+            <a href="#start">게임 시작</a>
+
+            <a href="#village">마을 생활</a>
+
+            <a href="#farming">농장 콘텐츠</a>
+
+            <a href="#fishing">낚시 시스템</a>
+
+            <a href="#craft">제작 시스템</a>
+
+            <a href="#animal">동물 친구</a>
+
         </div>
-    </header>
 
-    <!-- BANNER -->
+    </aside>
 
-    <section class="banner">
-        <div class="banner-content">
-            <h1>모험을 위한 완벽 가이드</h1>
-            <p>
-                클래스, 레이드, 성장 시스템, 생활 콘텐츠까지<br>
-                로스트아크의 모든 정보를 확인해보세요.
-            </p>
-        </div>
-    </section>
+    <!-- CONTENT -->
 
-    <!-- MAIN -->
+    <main class="content">
 
-    <div class="container">
+        <!-- SECTION -->
 
-        <!-- SIDEBAR -->
+        <section class="guide-section" id="start">
 
-        <aside class="sidebar">
+            <h2 class="section-title">게임 시작</h2>
 
-            <div class="menu-title">GAME GUIDE</div>
+            <div class="guide-grid">
 
-            <div class="menu">
+                <div class="guide-card">
+                    <div class="guide-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2070&auto=format&fit=crop')"></div>
 
-                <div class="menu-item">
-                    <div class="menu-header">
-                        <span>게임 시작</span>
-                        <span>+</span>
-                    </div>
-
-                    <div class="submenu">
-                        <a href="#">초보자 가이드</a>
-                        <a href="#">캐릭터 생성</a>
-                        <a href="#">기본 UI 설명</a>
-                    </div>
-                </div>
-
-                <div class="menu-item">
-                    <div class="menu-header">
-                        <span>전투 시스템</span>
-                        <span>+</span>
-                    </div>
-
-                    <div class="submenu">
-                        <a href="#">스킬 시스템</a>
-                        <a href="#">트라이포드</a>
-                        <a href="#">카운터 & 기믹</a>
-                    </div>
-                </div>
-
-                <div class="menu-item">
-                    <div class="menu-header">
-                        <span>레이드</span>
-                        <span>+</span>
-                    </div>
-
-                    <div class="submenu">
-                        <a href="#">군단장 레이드</a>
-                        <a href="#">카제로스 레이드</a>
-                        <a href="#">어비스 던전</a>
-                    </div>
-                </div>
-
-                <div class="menu-item">
-                    <div class="menu-header">
-                        <span>성장 콘텐츠</span>
-                        <span>+</span>
-                    </div>
-
-                    <div class="submenu">
-                        <a href="#">장비 강화</a>
-                        <a href="#">보석 시스템</a>
-                        <a href="#">각인 시스템</a>
+                    <div class="guide-info">
+                        <h3>초보자 가이드</h3>
+                        <p>힐링형 게임의 기본 플레이와 성장 구조를 알아보세요.</p>
                     </div>
                 </div>
 
             </div>
 
-        </aside>
+        </section>
 
-        <!-- CONTENT -->
+        <!-- SECTION -->
 
-        <main class="content">
+        <section class="guide-section" id="village">
 
-            <section class="section">
+            <h2 class="section-title">마을 생활</h2>
 
-                <h2 class="section-title">추천 가이드</h2>
+            <div class="guide-grid">
 
-                <div class="guide-grid">
+                <div class="guide-card">
+                    <div class="guide-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop')"></div>
 
-                    <div class="guide-card">
-
-                        <div class="guide-image"
-                        style="background-image:url('https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=2070&auto=format&fit=crop')">
-                        </div>
-
-                        <div class="guide-info">
-                            <h3>군단장 레이드 입문</h3>
-                            <p>
-                                군단장 레이드의 기본 구조와 패턴 대응 방법을 알아보세요.
-                            </p>
-                        </div>
-
+                    <div class="guide-info">
+                        <h3>꾸미기 시스템</h3>
+                        <p>나만의 마을을 자유롭게 꾸미고 배치해보세요.</p>
                     </div>
-
-                    <div class="guide-card">
-
-                        <div class="guide-image"
-                        style="background-image:url('https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=2070&auto=format&fit=crop')">
-                        </div>
-
-                        <div class="guide-info">
-                            <h3>성장 가이드</h3>
-                            <p>
-                                효율적인 아이템 레벨 성장 루트와 재화 사용법 정리.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="guide-card">
-
-                        <div class="guide-image"
-                        style="background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=2069&auto=format&fit=crop')">
-                        </div>
-
-                        <div class="guide-info">
-                            <h3>생활 콘텐츠</h3>
-                            <p>
-                                채집, 낚시, 고고학 등 생활 시스템 활용 방법 안내.
-                            </p>
-                        </div>
-
-                    </div>
-
                 </div>
 
-            </section>
+            </div>
 
-        </main>
+        </section>
 
-    </div>
+        <!-- SECTION -->
+
+        <section class="guide-section" id="farming">
+
+            <h2 class="section-title">농장 콘텐츠</h2>
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+                    <div class="guide-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop')"></div>
+
+                    <div class="guide-info">
+                        <h3>작물 재배</h3>
+                        <p>계절별 작물을 심고 수확하며 농장을 운영하세요.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION -->
+
+        <section class="guide-section" id="fishing">
+
+            <h2 class="section-title">낚시 시스템</h2>
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+                    <div class="guide-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop')"></div>
+
+                    <div class="guide-info">
+                        <h3>낚시 플레이</h3>
+                        <p>강과 바다에서 다양한 물고기를 수집해보세요.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION -->
+
+        <section class="guide-section" id="craft">
+
+            <h2 class="section-title">제작 시스템</h2>
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+                    <div class="guide-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=2070&auto=format&fit=crop')"></div>
+
+                    <div class="guide-info">
+                        <h3>아이템 제작</h3>
+                        <p>재료를 모아 다양한 생활 아이템을 제작해보세요.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION -->
+
+        <section class="guide-section" id="animal">
+
+            <h2 class="section-title">동물 친구</h2>
+
+            <div class="guide-grid">
+
+                <div class="guide-card">
+                    <div class="guide-image"
+                    style="background-image:url('https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=2035&auto=format&fit=crop')"></div>
+
+                    <div class="guide-info">
+                        <h3>펫 시스템</h3>
+                        <p>귀여운 동물 친구들과 함께 모험을 떠나보세요.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
 
 <script>
 
-    const menuHeaders = document.querySelectorAll('.menu-header');
+/* 검색 기능 */
 
-    menuHeaders.forEach(header => {
+const categories = [
+    {
+        name: "게임 시작",
+        id: "start"
+    },
+    {
+        name: "마을 생활",
+        id: "village"
+    },
+    {
+        name: "농장 콘텐츠",
+        id: "farming"
+    },
+    {
+        name: "낚시 시스템",
+        id: "fishing"
+    },
+    {
+        name: "제작 시스템",
+        id: "craft"
+    },
+    {
+        name: "동물 친구",
+        id: "animal"
+    }
+];
 
-        header.addEventListener('click', () => {
+const searchInput = document.getElementById('searchInput');
+const searchResult = document.getElementById('searchResult');
 
-            const submenu = header.nextElementSibling;
+searchInput.addEventListener('input', () => {
 
-            if(submenu.style.maxHeight){
-                submenu.style.maxHeight = null;
-                header.querySelector('span:last-child').innerText = '+';
-            }
-            else{
-                submenu.style.maxHeight = submenu.scrollHeight + "px";
-                header.querySelector('span:last-child').innerText = '-';
-            }
+    const value = searchInput.value.toLowerCase();
+
+    searchResult.innerHTML = '';
+
+    if(value === ''){
+        searchResult.style.display = 'none';
+        return;
+    }
+
+    const filtered = categories.filter(category =>
+        category.name.toLowerCase().includes(value)
+    );
+
+    filtered.forEach(category => {
+
+        const item = document.createElement('div');
+
+        item.textContent = category.name;
+
+        item.addEventListener('click', () => {
+
+            document.getElementById(category.id)
+            .scrollIntoView({
+                behavior:'smooth'
+            });
+
+            searchResult.style.display = 'none';
+
+            searchInput.value = category.name;
 
         });
 
+        searchResult.appendChild(item);
+
     });
+
+    searchResult.style.display =
+    filtered.length ? 'block' : 'none';
+
+});
+
+/* 외부 클릭 시 닫기 */
+
+document.addEventListener('click', (e) => {
+
+    if(!e.target.closest('.search-box')){
+        searchResult.style.display = 'none';
+    }
+
+});
 
 </script>
 
